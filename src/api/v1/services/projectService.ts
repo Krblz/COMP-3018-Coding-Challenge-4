@@ -1,7 +1,7 @@
 /**
  * Project Properties Interface
  */
-export interface ProjectsProperties {
+export interface Projects {
     id: number;
     name: string;
     status: string;
@@ -11,7 +11,7 @@ export interface ProjectsProperties {
 /**
  * Project List
  */
-export const projectList: ProjectsProperties[] = [
+export const projectList: Projects[] = [
     {
         "id": 1,
         "name": "Website Redesign",
@@ -39,25 +39,55 @@ export const projectList: ProjectsProperties[] = [
 ]
 
 
-export const getAllProjects = (): ProjectsProperties[] => {
+export const getAllProjectsService = (): Projects[] => {
     return projectList;
 };
 
-export const getProject = (id: number): ProjectsProperties | null => {
+export const getProjectService = (id: number): Projects | null => {
     return projectList.find(project => project.id === id) || null;
 };
 
-// export const createProject = (project: string): string => {
-//     // Logic to add a new project to the database
-//     return "Project added";
-// };
+export const createProjectService = (
+        name: string,
+        status: string
+    ): Projects => {
+    let id = projectList.length + 1;
+    let createdAt = new Date().toISOString();
+    
+    const newProject: Projects = {
+        id: id,
+        name: name,
+        status: status,
+        createdAt: createdAt,
+    }
+    projectList.push(newProject)
+    return newProject;
+};
 
-// export const updateItem = (id: number, item: string): string => {
-//     // Logic to update an project in the database
-//     return "Project updated";
-// };
+export const updateProjectService = (
+        id: number,
+        name: string,
+        status: string
+    ): Projects | undefined => {
+    let project = projectList.find(x => x.id === id);
 
-// export const deleteItem = (id: number): string => {
-//     // Logic to delete an project from the database
-//     return "Project deleted";
-// };
+    if (!project) {
+        return undefined;
+    }
+
+    if (name !== undefined) project.name = name;
+    if (status !== undefined) project.status = status;
+    
+    return project;
+};
+
+export const deleteProjectService = (id: number): boolean => {
+    let projectToDelete = projectList.findIndex(x => x.id === id);
+
+    if (projectToDelete === -1) {
+        return false;
+    }
+
+    projectList.splice(projectToDelete, 1)
+    return true;
+}

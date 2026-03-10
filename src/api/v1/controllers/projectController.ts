@@ -11,9 +11,3 @@ export const getProject = (req: Request, res: Response) => {
     projectService.getProject(project);
     res.status(201).send({ message: "Get specific Projects", data: projectService.getProject(project) });
 };
-
-export const calculatePopularity = (req: Request, res: Response) => {
-    const project: number = Number(req.params.id);
-    projectService.calculatePopularity(project);
-    res.status(201).send({ message: "Calculate Project Popularity", data: projectService.calculatePopularity(project) });
-};

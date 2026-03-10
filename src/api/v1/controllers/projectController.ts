@@ -1,0 +1,137 @@
+import { Request, Response } from "express";
+import { getAllProjectsService, getProjectService, getProjectUrgencyService, createProjectService, updateProjectService, deleteProjectService } from "../services/projectService"
+import { HTTP_STATUS } from "../../../constants/httpConstants"
+
+export const getAllProjects = (req: Request, res: Response) => {
+    let result = getAllProjectsService()
+    res.status(HTTP_STATUS.OK).json({ message: "Projects retrieved", count: result.length ,data: result });
+};
+
+export const getProject = (req: Request, res: Response) => {
+    let id = Number(req.params.id) 
+
+    if (!isValidId(id)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Id must be numerical" });
+    }
+
+    let result = getProjectService(id)
+
+    if (result === undefined) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({ error: `Project not found` });
+    }
+
+    res.status(HTTP_STATUS.OK).json({ message: "Project retrieved" , data: result});
+};
+
+export const getProjectUrgency = (req: Request, res: Response) => {
+    let id = Number(req.params.id) 
+
+    if (!isValidId(id)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Id must be numerical" });
+    }
+
+    let result = getProjectUrgencyService(id)
+
+    if (result === undefined) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({ error: `Project not found` });
+    }
+
+    res.status(HTTP_STATUS.OK).json({ message: "Project urgency calculated" , data: result});
+};
+
+export const createProject = (req: Request, res: Response) => {
+    let { title, description, priority } = req.body;
+
+    if (!title) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: title" });
+    }
+    if (!description) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: description" });
+    }
+    if (!isValidPriority(priority)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Invalid priority. Must be one of: critical, high, medium, low" });
+    }
+
+    let result = createProjectService(title, description, priority)
+    res.status(HTTP_STATUS.CREATED).json({ message: result });
+};
+
+export const updateProject = (req: Request, res: Response) => {
+    let id = Number(req.params.id);
+    let { title, description, priority, status, createdAt } = req.body;
+
+    if (!isValidId(id)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Id must be numerical" });
+    }
+    if (priority !== undefined && !isValidPriority(priority)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Invalid priority. Must be one of: critical, high, medium, low" });
+    }
+    if (status !== undefined && !isValidStatus(status)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Invalid status. Must be one of: open, in-progress, resolved" });
+    }
+
+    let result = updateProjectService(id, title, description, priority, status, createdAt);
+
+    if (result === undefined) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({ error: `Project not found` });
+    }
+
+    res.status(HTTP_STATUS.OK).json({ message: result });
+};
+
+export const deleteProject = (req: Request, res: Response) => {
+    let id = Number(req.params.id);
+
+    if (!isValidId(id)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Id must be numerical" });
+    }
+
+    let result = deleteProjectService(id);
+    if (result) {
+        res.status(HTTP_STATUS.OK).json({ message: "Project deleted" });
+    }
+    else {
+        res.status(HTTP_STATUS.NOT_FOUND).json({ message: "Project not found" });
+    }
+};
+
+/**
+ * Function for Validating ID
+ * @param id 
+ * @param res 
+ * @returns boolean
+ */
+function isValidId(id: number): boolean {
+    if (Number.isNaN(id)) {
+        return false;
+    }
+    return true;
+}
+
+/**
+ * Function for validating Priority
+ * @param priority 
+ * @param res
+ * @returns boolean
+ */
+function isValidPriority(priority: string): boolean {
+    const validPriorities = ["critical", "high", "medium", "low"];
+    if (!validPriorities.includes(priority)) {
+        return false;
+    }
+    return true
+}
+
+/**
+ * Function for validating Status
+ * @param status 
+ * @param res
+ * @returns boolean
+ */
+function isValidStatus(status: string): boolean {
+    const validStatus = ["open", "in-progress", "resolved"];
+    if (!validStatus.includes(status)) {
+        return false;
+    }
+    return true
+}

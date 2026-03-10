@@ -6,10 +6,11 @@ import {
     // updateProject,
     // deleteProject
 } from "../controllers/projectController";
+import authenticate from "../middleware/authenticate";
 
 const router: Router = express.Router();
 
-router.get("/projects", getAllProjects);
+router.get("/projects", authenticate, getAllProjects);
 router.get("/projects/:id", getProject);
 // router.post("/projects", createProject);
 // router.put("/projects/:id", updateProject);

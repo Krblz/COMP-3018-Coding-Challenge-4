@@ -1,0 +1,35 @@
+{
+  "name": "comp-3018-coding-challenge-4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "ts-node src/server.ts",
+    "build": "tsc",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Krblz/COMP-3018-Coding-Challenge-4.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Krblz/COMP-3018-Coding-Challenge-4/issues"
+  },
+  "homepage": "https://github.com/Krblz/COMP-3018-Coding-Challenge-4#readme",
+  "dependencies": {
+    "firebase-admin": "^13.7.0"
+  },
+  "devDependencies": {
+    "@types/morgan": "^1.9.10",
+    "morgan": "^1.10.1"
+  }
+}

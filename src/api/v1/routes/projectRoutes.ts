@@ -3,17 +3,18 @@ import {
     getAllProjects,
     getProject,
     createProject,
-    // updateProject,
+    updateProject,
     // deleteProject
 } from "../controllers/projectController";
 import authenticate from "../middleware/authenticate";
+import isAuthorized from "../middleware/authorize";
 
 const router: Router = express.Router();
 
 router.get("/projects", authenticate, getAllProjects);
 router.get("/projects/:id", authenticate, getProject);
-router.post("/projects", createProject);
-// router.put("/projects/:id", updateProject);
+router.post("/projects", authenticate, createProject);
+router.put("/projects/:id", isAuthorized({ hasRole: ["admin", "lead"] }), updateProject);
 // router.delete("/projects/:id", deleteProject);
 
 export default router;
